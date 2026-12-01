@@ -1,6 +1,6 @@
 
 # GERENCIADOR DE DEMANDAS
-
+from integracoes_api import converter_brl_para_usd
 # Lista para armazenar as demandas
 demandas = []
 
@@ -26,6 +26,21 @@ def cadastrar_demanda():
     cidade = input("Cidade: ").strip()
     status = input("Status: ").strip()
 
+cep = input("CEP: ").strip()
+cidade = input("Cidade: ").strip()
+status = input("Status: ").strip()
+try:
+    valor_estimado_brl = float(
+        input("Valor estimado em reais (R$): ").replace(",", ".")
+    )
+
+    if valor_estimado_brl < 0:
+        print("O valor não pode ser negativo.")
+        return
+
+except ValueError:
+        print("Digite um valor numérico válido.")
+    return
     if not all([
         titulo,
         solicitante,
@@ -151,6 +166,31 @@ def menu():
 
         else:
             print("Opção inválida!")
+
+
+if __name__ == "__main__":
+    menu()
+
+from utils import (
+    limpar_tela,
+    exibir_cabecalho,
+    validar_texto,
+    validar_prioridade,
+    formatar_cep
+)
+limpar_tela()
+exibir_cabecalho("GERENCIADOR DE DEMANDAS")
+nome = validar_texto("Digite o nome: ")
+prioridade = validar_prioridade()
+cep = input("Digite o CEP: ")
+
+try:
+    cep = formatar_cep(cep)
+    print("CEP:", cep)
+except ValueError as erro:
+    print(erro)
+
+from gerenciador_demandas import menu
 
 
 if __name__ == "__main__":
